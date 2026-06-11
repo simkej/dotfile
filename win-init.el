@@ -19,7 +19,7 @@
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
 (package-initialize)
 
-(defvar my-packages '(tree-sitter tree-sitter-langs company yasnippet catppuccin-theme magit rust-mode)
+(defvar my-packages '(company yasnippet magit catppuccin-theme)
   "Packages to install.")
   
 (defun my-install-packages ()
@@ -34,12 +34,6 @@
 
 ;; Eglot
 (setq eglot-autoshutdown t)
-
-;; Tree-sitter
-(require 'tree-sitter)
-(require 'tree-sitter-langs)
-(add-hook 'prog-mode-hook #'tree-sitter-mode)
-(add-hook 'tree-sitter-after-on-hook #'tree-sitter-hl-mode)
 
 ;; Company
 (add-hook 'prog-mode-hook #'company-mode)
