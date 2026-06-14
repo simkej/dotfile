@@ -40,7 +40,7 @@
     (fringe unspecified)
 
     ;; Code stuff
-    (preprocessor yellow-faint)
+    (preprocessor yellow-cooler)
     (builtin indigo)
     (fnname indigo)
     (type blue-warmer)
@@ -68,6 +68,15 @@
     (accent-1 magenta-warmer)
     (accent-2 green-faint)
     (accent-3 yellow-warmer)
+
+    (bg-paren-match indigo)
+
+    (err red)
+    (warning yellow)
+    (info green)
+    (modeline-err red)
+    (modeline-warning yellow)
+    (modeline-info green)
     ;(bg-main bg-dim)
   ))
 
