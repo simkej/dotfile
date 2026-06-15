@@ -1,2 +1,4 @@
 # Dotfiles
-Preconfigured for C, Rust and Lua.
+
+My dotfiles.
+
