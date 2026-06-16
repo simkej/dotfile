@@ -32,13 +32,7 @@
 ;; Theme
 (load-theme 'wombat t)
 
-(custom-set-faces
- '(error ((t (:foreground "#e5786d"))))
- '(warning ((t (:foreground "#edc4a3"))))
- '(success ((t (:foreground "#95e454"))))
- '(compilation-mode-line-fail ((t (:inherit compilation-error :weight bold))))
- '(compilation-mode-line-run ((t (:inherit compilation-warning :weight bold))))
- '(compilation-mode-line-exit ((t (:inherit compilation-info :weight bold)))))
+(add-hook 'compilation-filter-hook 'ansi-color-compilation-filter)
 
 (custom-set-variables
  ;; custom-set-variables was added by Custom.
@@ -53,4 +47,10 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(default ((t (:family "JetBrainsMono Nerd Font" :foundry "JB" :slant normal :weight regular :height 120 :width normal))))
- '(company-template-field ((t (:background "dim gray" :foreground "white")))))
+ '(company-template-field ((t (:background "dim gray" :foreground "white"))))
+ '(error ((t (:foreground "#e5786d"))))
+ '(warning ((t (:foreground "#edc4a3"))))
+ '(success ((t (:foreground "#95e454"))))
+ '(compilation-mode-line-fail ((t (:inherit compilation-error :weight bold))))
+ '(compilation-mode-line-run ((t (:inherit compilation-warning :weight bold))))
+ '(compilation-mode-line-exit ((t (:inherit compilation-info :weight bold)))))
