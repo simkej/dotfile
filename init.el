@@ -32,6 +32,14 @@
 ;; Theme
 (load-theme 'wombat t)
 
+(custom-set-faces
+ '(error ((t (:foreground "#e5786d"))))
+ '(warning ((t (:foreground "#edc4a3"))))
+ '(success ((t (:foreground "#95e454"))))
+ '(compilation-mode-line-fail ((t (:inherit compilation-error :weight bold))))
+ '(compilation-mode-line-run ((t (:inherit compilation-warning :weight bold))))
+ '(compilation-mode-line-exit ((t (:inherit compilation-info :weight bold)))))
+
 (custom-set-variables
  ;; custom-set-variables was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
