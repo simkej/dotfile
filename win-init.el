@@ -1,50 +1,39 @@
 ;; App settings
-(menu-bar-mode 0)
-(tool-bar-mode 0)
-(scroll-bar-mode 0)
-(ido-mode 1)
-(ido-everywhere 1)
+(menu-bar-mode -1)
+(tool-bar-mode -1)
+(scroll-bar-mode -1)
 (global-display-line-numbers-mode 1)
-(electric-pair-mode t)
+(electric-pair-mode 1)
 (setq auto-save-default nil)
 (setq make-backup-files nil)
+
+;; Fido mode
+(fido-mode 1)
 
 ;; C stuff
 (setq c-default-style "bsd")
 (setq c-basic-offset 4)
 (setq-default indent-tabs-mode nil)
 
-;; Install packages
-(require 'package)
-(add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
-(package-initialize)
-
-(defvar my-packages '(company yasnippet magit catppuccin-theme)
-  "Packages to install.")
-  
-(defun my-install-packages ()
-  "Install missing packages."
-  (unless package-archive-contents
-    (package-refresh-contents))
-  (dolist (package my-packages)
-    (unless (package-installed-p package)
-      (package-install package))))
-      
-(my-install-packages)
-
-;; Eglot
-(setq eglot-autoshutdown t)
+(require 'use-package)
+(setq use-package-always-ensure t)
 
 ;; Company
-(add-hook 'prog-mode-hook #'company-mode)
+(use-package company
+  :hook (prog-mode . company-mode))
 
 ;; Yasnippet
-(add-hook 'prog-mode-hook #'yas-minor-mode)
+(use-package yasnippet
+  :hook (prog-mode . yas-minor-mode))
 
-;; Catppuccin theme
-(load-theme 'catppuccin t)
+;; Magit
+(use-package magit)
 
+;; Theme
+(load-theme 'wombat t)
 
+(add-hook 'compilation-filter-hook 'ansi-color-compilation-filter)
+(setq compilation-scroll-output t)
 
 (custom-set-variables
  ;; custom-set-variables was added by Custom.
@@ -52,12 +41,17 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(eglot-ignored-server-capabilities '(:documentOnTypeFormattingProvider :inlayHintProvider))
- '(inhibit-startup-screen t)
- '(package-selected-packages nil))
+ '(inhibit-startup-screen t))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(default ((t (:family "JetBrainsMono NF" :foundry "outline" :slant normal :weight regular :height 120 :width normal))))
- '(company-template-field ((t (:background "dim gray" :foreground "white")))))
+ '(company-template-field ((t (:background "dim gray" :foreground "white"))))
+ '(compilation-mode-line-exit ((t (:inherit compilation-info :weight bold))))
+ '(compilation-mode-line-fail ((t (:inherit compilation-error :weight bold))))
+ '(compilation-mode-line-run ((t (:inherit compilation-warning :weight bold))))
+ '(error ((t (:foreground "#e5786d"))))
+ '(success ((t (:foreground "#95e454"))))
+ '(warning ((t (:foreground "#edc4a3")))))

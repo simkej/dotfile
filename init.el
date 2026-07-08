@@ -33,6 +33,7 @@
 (load-theme 'wombat t)
 
 (add-hook 'compilation-filter-hook 'ansi-color-compilation-filter)
+(setq compilation-scroll-output t)
 
 (custom-set-variables
  ;; custom-set-variables was added by Custom.
