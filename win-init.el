@@ -15,6 +15,53 @@
 (setq c-basic-offset 4)
 (setq-default indent-tabs-mode nil)
 
+(defun move-line-up ()
+  "Move the current line up."
+  (interactive)
+  (let ((col (current-column)))
+    (transpose-lines 1)
+    (forward-line -2)
+    (indent-according-to-mode)
+    (move-to-column col)))
+
+(defun move-line-down ()
+  "Move the current line down."
+  (interactive)
+  (let ((col (current-column)))
+    (forward-line 1)
+    (transpose-lines 1)
+    (forward-line -1)
+    (indent-according-to-mode)
+    (move-to-column col)))
+
+(defun move-word-left ()
+  "Move the word under the cursor one word to the left."
+  (interactive)
+  (let* ((bounds (bounds-of-thing-at-point 'word)))
+    (when bounds
+      (let ((offset (- (point) (car bounds))))
+        (goto-char (car bounds))
+        (transpose-words 1)
+        (backward-word 2)
+        (forward-char offset)))))
+
+(defun move-word-right ()
+  "Move the word under the cursor one word to the right."
+  (interactive)
+  (let* ((bounds (bounds-of-thing-at-point 'word)))
+    (when bounds
+      (let ((offset (- (point) (car bounds))))
+        (goto-char (cdr bounds))
+        (transpose-words 1)
+        (backward-word 1)
+        (forward-char offset)))))
+
+(global-set-key (kbd "<M-S-up>")  'move-line-up)
+(global-set-key (kbd "<M-S-down>") 'move-line-down)
+
+(global-set-key (kbd "<M-S-left>")  'move-word-left)
+(global-set-key (kbd "<M-S-right>") 'move-word-right)
+
 (require 'use-package)
 (setq use-package-always-ensure t)
 
